@@ -37,7 +37,7 @@ python uji_antarmuka.py          # pengujian otomatis alur antarmuka
    - selisih skor ke-1 dan ke-2 < `selisih_ambigu` -> **klarifikasi** (bot bertanya balik)
    - selain itu -> intent terpilih, dialog multi-langkah dimulai
 
-Parameter awal: `ambang_skor = 0.22`, `selisih_ambigu = 0.05` (bisa diubah di sidebar aplikasi).
+Parameter awal: `ambang_skor = 0.22`, `selisih_ambigu = 0.05` (bisa diubah di sidebar).
 
 ## Metode embedding (opsional)
 
@@ -69,7 +69,11 @@ Kalimat uji (34) dan skenario (11) yang sama dijalankan pada kedua metode. Rinci
 
 Embedding lebih baik pada kalimat uji (selisih lima kalimat dari 34, belum cukup untuk menyimpulkan satu metode selalu lebih baik), tetapi gagal pada dua skenario masukan samar ("lemot", "internet bermasalah") karena set validasinya tidak memuat kalimat samar sehingga selisih ambigu terpilih 0,01. Karena itu TF-IDF tetap menjadi metode awal dan embedding menjadi pilihan di sidebar.
 
-Keterbatasan yang teramati: kata yang tidak pernah muncul pada contoh kalimat (mis. "pc", "pelan") tidak dikenali; intent yang berdekatan (internet lambat vs terhubung tanpa internet) sering memicu klarifikasi.
+Keterbatasan: kata yang tidak pernah muncul pada contoh kalimat (mis. "pc", "pelan") tidak dikenali; intent yang berdekatan (internet lambat vs terhubung tanpa internet) sering memicu klarifikasi.
 
 ## Pernyataan penggunaan AI generatif
 Asisten AI generatif digunakan untuk kerangka kode, diskusi terkait dengan ruang lingkup program, dan membantu dalam sekenario pengujian.
+
+•	membantu membuat skema pengujian;
+•	membantu menyesuaikan draf basis pengetahuan (intents.json), yaitu contoh kalimat, kalimat uji, kalimat set validasi, dan langkah troubleshooting;
+•	menyusun kerangka kode metode pembanding embedding (tune_embedding.py, uji_embedding.py).
