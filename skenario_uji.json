@@ -1,0 +1,13 @@
+[
+  {"id": "S1", "input": "wifi saya gak bisa nyambung", "harapan": "intent:wifi_tidak_terhubung", "jenis": "slang"},
+  {"id": "S2", "input": "printer saya offline terus, tidak mau print", "harapan": "intent:printer_tidak_mencetak", "jenis": "normal"},
+  {"id": "S3", "input": "lupa password email kantor", "harapan": "intent:lupa_password", "jenis": "normal"},
+  {"id": "S4", "input": "laptop kena virus, banyak iklan muncul sendiri", "harapan": "intent:virus_malware", "jenis": "normal"},
+  {"id": "S5", "input": "flashdisk tdk kebaca di laptop", "harapan": "intent:flashdisk_tidak_terbaca", "jenis": "singkatan"},
+  {"id": "S6", "input": "halo", "harapan": "intent:sapaan", "jenis": "meta"},
+  {"id": "S7", "input": "lemot", "harapan": "ambigu|fallback", "jenis": "ambigu"},
+  {"id": "S8", "input": "internet bermasalah", "harapan": "ambigu", "jenis": "ambigu"},
+  {"id": "S9", "input": "resep nasi goreng enak", "harapan": "fallback", "jenis": "di luar topik"},
+  {"id": "S10", "input": "   ", "harapan": "tidak_valid", "jenis": "validasi"},
+  {"id": "S11", "input": "12345 !!!", "harapan": "tidak_valid", "jenis": "validasi"}
+]

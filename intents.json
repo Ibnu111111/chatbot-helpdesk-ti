@@ -1,0 +1,450 @@
+{
+  "meta": {
+    "nama": "Basis pengetahuan chatbot helpdesk troubleshooting IT dasar",
+    "bahasa": "id",
+    "catatan": "patterns = contoh kalimat untuk pencocokan (latih). tests = kalimat uji yang TIDAK dipakai sebagai pattern. langkah = urutan saran yang diberikan satu per satu (dialog multi-langkah). sumber = referensi yang sudah dibuka dan dicocokkan dengan langkah pada 28 Nov 2026; bagian yang diberi keterangan 'bersifat umum' tidak tercakup sumber tersebut. validasi = kalimat untuk menyetel ambang metode embedding (tidak dipakai sebagai pattern maupun tests); validasi_luar_topik = kalimat di luar topik untuk keperluan yang sama."
+  },
+  "pengaturan": {
+    "ambang_skor": 0.22,
+    "selisih_ambigu": 0.05,
+    "metode_awal": "Prapemrosesan (huruf kecil, hapus tanda baca, stopword, stemming Sastrawi) -> TF-IDF n-gram karakter 3-5 (char_wb, sublinear_tf) -> gabungkan semua pattern satu intent menjadi satu dokumen -> cosine similarity ke tiap intent. Skor tertinggi di bawah ambang_skor = fallback; selisih dua skor teratas di bawah selisih_ambigu = tanya klarifikasi."
+  },
+  "pengaturan_embedding": {
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "varian": "maks",
+    "ambang_skor": 0.6,
+    "selisih_ambigu": 0.01,
+    "disetel": true,
+    "catatan": "Disetel dengan tune_embedding.py pada set validasi (34 kalimat dalam topik dan 10 luar topik), bukan pada kalimat uji."
+  },
+  "intents": [
+    {
+      "id": "wifi_tidak_terhubung",
+      "kelompok": "jaringan",
+      "patterns": [
+        "wifi tidak bisa connect",
+        "laptop saya tidak bisa terhubung ke wifi",
+        "kok wifi nya gak mau nyambung ya",
+        "gagal menyambung ke jaringan wifi, muncul tulisan can't connect to this network",
+        "hp saya tidak bisa konek wifi kantor",
+        "wifi tidak muncul di daftar jaringan",
+        "password wifi sudah benar tapi tetap tidak bisa terhubung",
+        "saya tidak bisa join ke jaringan nirkabel"
+      ],
+      "tests": [
+        "wifi gagal tersambung terus",
+        "kenapa laptop gak bisa konek ke hotspot",
+        "jaringan wifi tidak terdeteksi di perangkat saya"
+      ],
+      "validasi": [
+        "hotspot kantor tidak bisa disambungkan dari laptop saya",
+        "sinyal wifi ada tapi gagal masuk jaringan",
+        "kenapa hp tidak mau join ke wifi rumah"
+      ],
+      "langkah": [
+        "Pastikan Wi-Fi pada perangkat aktif, Mode Pesawat (Airplane Mode) mati, dan status jaringan menunjukkan terhubung.",
+        "Hapus jaringan yang tersimpan (Forget), lalu sambungkan kembali dan masukkan kata sandi sekali lagi.",
+        "Matikan modem dan router, tunggu sebentar, lalu nyalakan modem terlebih dahulu, kemudian router.",
+        "Coba sambungkan perangkat lain ke Wi-Fi yang sama. Jika perangkat lain juga gagal, penyebabnya kemungkinan di router atau jaringan."
+      ],
+      "eskalasi": "Hubungi admin jaringan atau penyedia layanan internet (ISP) jika perangkat lain juga tidak bisa terhubung.",
+      "sumber": [
+        "Microsoft Support. Fix Wi-Fi connection issues in Windows. https://support.microsoft.com/en-us/help/10741"
+      ]
+    },
+    {
+      "id": "internet_lambat",
+      "kelompok": "jaringan",
+      "patterns": [
+        "internet lemot banget",
+        "koneksi internet saya sangat lambat",
+        "kenapa internet lelet hari ini",
+        "buka website lama sekali loadingnya",
+        "download file lambat padahal paket internet besar",
+        "video streaming buffering terus",
+        "kecepatan internet turun drastis",
+        "browsing jadi lemot sekali"
+      ],
+      "tests": [
+        "internetnya pelan banget dari tadi",
+        "loading halaman web lama banget",
+        "speed koneksi rendah tidak sesuai paket"
+      ],
+      "validasi": [
+        "koneksi internet lelet sekali hari ini",
+        "buka youtube buffering terus",
+        "download file lama sekali padahal pakai wifi"
+      ],
+      "langkah": [
+        "Dekatkan perangkat ke router dan kurangi penghalang (dinding) serta sumber gangguan seperti telepon nirkabel atau microwave.",
+        "Tutup program, unduhan, dan ekstensi browser yang tidak perlu, hapus file sementara browser, lalu jalankan pemindaian antivirus karena malware dapat menghabiskan koneksi.",
+        "Matikan modem dan router, tunggu sebentar, lalu nyalakan kembali (modem dulu). Jika router mendukung dua pita, coba pindah antara 2,4 GHz dan 5 GHz.",
+        "Bandingkan kecepatan di waktu yang berbeda, karena jaringan yang padat pada jam sibuk dapat memperlambat akses."
+      ],
+      "eskalasi": "Jika tetap lambat, hubungi ISP atau administrator jaringan (kantor/kampus).",
+      "sumber": [
+        "Microsoft Support. Why is my Internet connection so slow? https://support.microsoft.com/en-us/help/15091",
+        "Microsoft Support. Fix Wi-Fi connection issues in Windows. https://support.microsoft.com/en-us/help/10741"
+      ]
+    },
+    {
+      "id": "terhubung_tanpa_internet",
+      "kelompok": "jaringan",
+      "patterns": [
+        "wifi connected tapi tidak ada internet",
+        "terhubung ke wifi tapi tidak bisa buka internet",
+        "ikon wifi ada tanda seru kuning",
+        "tersambung jaringan tapi website tidak bisa dibuka",
+        "wifi nyambung tapi gak ada koneksi internet",
+        "tertulis connected, no internet",
+        "sinyal wifi penuh tetapi internet mati",
+        "browser bilang tidak ada koneksi internet padahal wifi tersambung"
+      ],
+      "tests": [
+        "wifi ke-connect tapi internet nggak jalan",
+        "no internet secured muncul di laptop",
+        "terhubung wifi namun halaman tidak mau terbuka"
+      ],
+      "validasi": [
+        "wifi nyala tapi tidak ada akses internet",
+        "muncul tanda seru di ikon wifi, tidak bisa browsing",
+        "sudah konek ke jaringan namun tidak bisa buka website apa pun"
+      ],
+      "langkah": [
+        "Cek apakah perangkat lain pada Wi-Fi yang sama bisa mengakses internet. Jika tidak ada yang bisa, masalahnya di router, modem, atau ISP.",
+        "Matikan modem dan router, tunggu sebentar, lalu nyalakan kembali (modem dulu).",
+        "Jika hanya perangkat Anda yang bermasalah, jalankan di Command Prompt (administrator): 'ipconfig /release', 'ipconfig /renew', dan 'ipconfig /flushdns'.",
+        "Periksa pengaturan proxy dan matikan proxy manual jika tidak dipakai. Jika alamat IP berawalan 169.254, perangkat tidak mendapat alamat IP dari router, dan DHCP di router perlu diperiksa."
+      ],
+      "eskalasi": "Hubungi ISP atau admin jaringan jika semua perangkat tidak bisa mengakses internet.",
+      "sumber": [
+        "Microsoft Support. Fix Wi-Fi connection issues in Windows. https://support.microsoft.com/en-us/help/10741"
+      ]
+    },
+    {
+      "id": "laptop_lambat",
+      "kelompok": "perangkat",
+      "patterns": [
+        "laptop saya lemot sekali",
+        "komputer jadi lambat dan berat",
+        "laptop sering lag saat dipakai",
+        "kenapa pc saya lama banget responsnya",
+        "performa laptop menurun drastis",
+        "laptop lelet pas buka aplikasi",
+        "komputer sering nge-lag dan lama booting",
+        "cara mempercepat laptop yang lambat"
+      ],
+      "tests": [
+        "pc saya pelan banget",
+        "laptop ngelag terus belakangan ini",
+        "booting windows lama sekali"
+      ],
+      "validasi": [
+        "laptop saya sangat lemot kalau buka banyak aplikasi",
+        "komputer sering hang dan responsnya lambat",
+        "kinerja laptop menurun drastis akhir-akhir ini"
+      ],
+      "langkah": [
+        "Tutup aplikasi yang tidak dipakai dan restart laptop. Buka Task Manager (Ctrl+Shift+Esc) untuk melihat proses yang memakai sumber daya terbesar.",
+        "Nonaktifkan aplikasi startup yang tidak perlu melalui Task Manager.",
+        "Kosongkan ruang penyimpanan dengan Storage Sense atau Disk Cleanup, dan hapus aplikasi yang tidak dipakai.",
+        "Pasang pembaruan Windows dan driver, lalu jalankan pemindaian malware dengan Windows Security. Pada perangkat yang sudah tua, peningkatan perangkat bisa menjadi solusi jangka panjang."
+      ],
+      "eskalasi": "Bawa ke teknisi jika laptop tetap lambat tanpa penyebab yang jelas.",
+      "sumber": [
+        "Microsoft Support. Tips to improve PC performance in Windows. https://support.microsoft.com/en-us/help/4002019"
+      ]
+    },
+    {
+      "id": "laptop_tidak_menyala",
+      "kelompok": "perangkat",
+      "patterns": [
+        "laptop tidak mau menyala",
+        "komputer mati total tidak bisa dihidupkan",
+        "laptop saya tidak bisa nyala",
+        "tombol power ditekan tapi tidak ada reaksi",
+        "setelah dicas laptop tetap tidak hidup",
+        "pc tidak mau hidup",
+        "layar laptop gelap dan tidak menyala sama sekali",
+        "laptop tidak merespon saat dinyalakan"
+      ],
+      "tests": [
+        "laptop gak mau hidup",
+        "komputer tidak bisa dinyalakan sama sekali",
+        "pencet power tapi laptop diam saja"
+      ],
+      "validasi": [
+        "laptop mati total, tombol power ditekan tidak ada reaksi",
+        "layar tetap hitam dan lampu indikator tidak menyala",
+        "charger sudah dicolok tapi laptop tidak mau hidup"
+      ],
+      "langkah": [
+        "Uji stop kontak dengan perangkat lain, pastikan adaptor terpasang kuat di kedua ujung, dan periksa kabel dari kerusakan.",
+        "Lepas semua perangkat eksternal. Pada laptop Dell, dengan adaptor terpasang tahan tombol power 30-35 detik sampai lampu berkedip tiga kali, lalu nyalakan lagi. Untuk merek lain, ikuti panduan produsen.",
+        "Jika lampu menyala tetapi layar gelap, naikkan kecerahan atau sambungkan monitor eksternal untuk memeriksa apakah layar laptop yang bermasalah.",
+        "Jika lampu tidak merespons atau baterai tampak menggembung, berhenti memakai laptop dan hubungi layanan resmi."
+      ],
+      "eskalasi": "Bawa ke pusat servis resmi. Jangan membongkar sendiri jika laptop masih bergaransi.",
+      "sumber": [
+        "Dell. Computer Won't Turn On: Troubleshoot Power Issues. https://www.dell.com/support/contents/us-en/article/product-support/self-support-knowledgebase/fix-common-issues/no-power",
+        "Dell. Troubleshoot Power Issues on a Dell Laptop. https://www.dell.com/support/kbdoc/en-ie/000124389/how-to-troubleshoot-power-issues-on-a-dell-laptop"
+      ]
+    },
+    {
+      "id": "printer_tidak_mencetak",
+      "kelompok": "perangkat",
+      "patterns": [
+        "printer tidak bisa mencetak",
+        "printer saya tidak mau print",
+        "dokumen tidak keluar dari printer",
+        "printer offline terus",
+        "kenapa printer gak mau nge-print",
+        "antrean cetak macet printer tidak merespon",
+        "printer tidak terdeteksi di komputer",
+        "saya klik print tapi tidak ada yang tercetak"
+      ],
+      "tests": [
+        "printer error nggak bisa cetak dokumen",
+        "printer status offline padahal menyala",
+        "file sudah di-print tapi kertas tidak keluar"
+      ],
+      "validasi": [
+        "hasil print tidak keluar dari printer kantor",
+        "printer tidak terdeteksi oleh komputer",
+        "dokumen antre di spooler dan tidak jadi dicetak"
+      ],
+      "langkah": [
+        "Pastikan printer menyala dan tersambung (printer nirkabel harus berada di jaringan yang sama dengan perangkat Anda). Matikan printer, cabut kabel daya sekitar 30 detik, colok kembali, lalu nyalakan.",
+        "Buka Printers & scanners, jadikan printer sebagai default, dan hapus semua pekerjaan cetak yang tertunda di antrean.",
+        "Restart layanan Print Spooler melalui Services. Jika masih macet, hentikan layanan, hapus isi folder spool, lalu jalankan kembali.",
+        "Pasang driver terbaru dari situs produsen, atau hapus printer lalu tambahkan kembali."
+      ],
+      "eskalasi": "Hubungi servis resmi produsen printer jika masalah berlanjut.",
+      "sumber": [
+        "Microsoft Support. Troubleshooting offline printer problems in Windows. https://support.microsoft.com/en-us/help/4496876/windows-10-troubleshooting-offline-printer-problems",
+        "Microsoft Support. Fix printer connection and printing problems in Windows. https://support.microsoft.com/en-us/windows/fix-printer-connection-and-printing-problems-in-windows-fb830bff-7702-6349-33cd-9443fe987f73"
+      ]
+    },
+    {
+      "id": "lupa_password",
+      "kelompok": "akun",
+      "patterns": [
+        "saya lupa password",
+        "lupa kata sandi akun saya",
+        "cara reset password email",
+        "tidak bisa login karena lupa password",
+        "password windows laptop saya lupa",
+        "akun saya terkunci setelah salah memasukkan sandi",
+        "bagaimana cara mengganti kata sandi yang terlupa",
+        "kata sandi tidak diterima padahal rasanya benar"
+      ],
+      "tests": [
+        "lupa sandi login",
+        "gimana reset password akun kampus",
+        "akun terkunci karena salah password berkali-kali"
+      ],
+      "validasi": [
+        "saya lupa kata sandi akun email",
+        "tidak bisa login karena password salah terus",
+        "bagaimana cara ganti password yang terlupa"
+      ],
+      "langkah": [
+        "Pada halaman login layanan (misalnya akun Microsoft), pilih 'Forgot password' atau 'Reset password', lalu masukkan nama pengguna akun.",
+        "Verifikasi identitas dengan kode yang dikirim ke email pemulihan atau nomor HP yang terdaftar.",
+        "Masukkan kode, lalu buat password baru yang kuat. Jika tidak bisa menerima kode, gunakan alat pemulihan akun dari layanan tersebut.",
+        "Untuk akun kampus atau kantor, minta admin sistem mereset password Anda."
+      ],
+      "eskalasi": "Jangan pernah membagikan password Anda kepada siapa pun, termasuk kepada chatbot ini.",
+      "sumber": [
+        "Microsoft Support. Reset a forgotten Microsoft account password. https://support.microsoft.com/help/4026971 (langkah 4 bersifat umum)"
+      ]
+    },
+    {
+      "id": "aplikasi_tidak_merespon",
+      "kelompok": "perangkat lunak",
+      "patterns": [
+        "aplikasi not responding",
+        "program saya hang dan tidak bisa ditutup",
+        "aplikasi macet tidak merespon",
+        "excel tiba-tiba freeze",
+        "aplikasi sering crash saat dibuka",
+        "software tidak mau terbuka",
+        "jendela program membeku tidak bisa diklik",
+        "aplikasi tertutup sendiri terus menerus"
+      ],
+      "tests": [
+        "word hang pas dibuka",
+        "program ngefreeze dan tidak bisa di-close",
+        "aplikasinya sering force close"
+      ],
+      "validasi": [
+        "aplikasi not responding dan layarnya membeku",
+        "excel macet tidak bisa diklik",
+        "program tiba-tiba tertutup sendiri saat dipakai"
+      ],
+      "langkah": [
+        "Tunggu sebentar. Jika aplikasi tetap membeku, tekan Ctrl+Shift+Esc, buka tab Processes, klik kanan aplikasi, lalu pilih End task. Pekerjaan yang belum disimpan bisa hilang.",
+        "Buka kembali aplikasi, tutup aplikasi lain yang tidak dipakai, dan restart PC jika perlu.",
+        "Pasang pembaruan Windows dan driver, lalu pantau penggunaan sumber daya di Task Manager.",
+        "Jika terus berulang pada satu aplikasi, catat pesan error yang muncul dan laporkan ke pengembang aplikasi atau admin."
+      ],
+      "eskalasi": "Catat pesan error yang muncul dan laporkan ke admin atau pengembang aplikasi.",
+      "sumber": [
+        "Lenovo Support. How to use Task Manager to stop or end processes - Windows 10 and 11. https://support.lenovo.com/lc/nb/solutions/ht515301",
+        "Microsoft Support. Tips to improve PC performance in Windows. https://support.microsoft.com/en-us/help/4002019 (langkah 4 bersifat umum)"
+      ]
+    },
+    {
+      "id": "flashdisk_tidak_terbaca",
+      "kelompok": "perangkat",
+      "patterns": [
+        "flashdisk tidak terbaca",
+        "usb saya tidak terdeteksi di komputer",
+        "flashdisk tidak muncul di file explorer",
+        "kenapa flash disk gak kebaca",
+        "harddisk eksternal tidak terbaca",
+        "muncul pesan harus format flashdisk",
+        "colok flashdisk tidak ada respon",
+        "perangkat usb tidak dikenali"
+      ],
+      "tests": [
+        "flash drive tidak terdeteksi laptop",
+        "hdd external gak muncul",
+        "flashdisk minta diformat padahal ada data"
+      ],
+      "validasi": [
+        "usb tidak muncul di file explorer",
+        "flashdisk saya tidak dikenali oleh komputer",
+        "harddisk eksternal tidak terbaca saat dicolok"
+      ],
+      "langkah": [
+        "Coba port USB lain (2.0 dan 3.0), kabel lain (untuk harddisk eksternal), dan komputer lain. Jika berfungsi di komputer lain, masalahnya ada di komputer pertama.",
+        "Cabut semua perangkat USB, matikan komputer, tunggu 30 detik, nyalakan kembali, lalu colok perangkat satu per satu.",
+        "Buka Device Manager, periksa 'Universal Serial Bus controllers' untuk tanda peringatan, lalu perbarui driver.",
+        "Buka Disk Management. Jika drive terdeteksi tetapi tanpa huruf drive, berikan huruf drive. Jika drive meminta format dan datanya penting, jangan diformat dulu; cadangkan atau pulihkan datanya lebih dulu."
+      ],
+      "eskalasi": "Hentikan pemakaian jika perangkat tidak terdeteksi di komputer mana pun, dan konsultasikan ke jasa pemulihan data.",
+      "sumber": [
+        "HP. How to Fix USB Device Not Recognized: Complete Troubleshooting Guide (31 Jan 2025). https://www.hp.com/us-en/tech-takes/connectivity/troubleshooting/how-to-fix-usb-device-not-recognized.html (peringatan format bersifat umum)"
+      ]
+    },
+    {
+      "id": "virus_malware",
+      "kelompok": "keamanan",
+      "patterns": [
+        "laptop saya kena virus",
+        "muncul iklan pop-up terus menerus",
+        "komputer terkena malware",
+        "file saya tiba-tiba terenkripsi dan minta tebusan",
+        "browser terbuka sendiri ke situs aneh",
+        "bagaimana cara membersihkan virus di laptop",
+        "antivirus mendeteksi ancaman",
+        "ada program mencurigakan yang tidak saya install"
+      ],
+      "tests": [
+        "komputer saya terinfeksi virus",
+        "pop up iklan muncul sendiri terus",
+        "curiga ada malware di pc"
+      ],
+      "validasi": [
+        "laptop saya diserang virus, banyak file aneh muncul",
+        "browser sering membuka halaman iklan tanpa saya klik",
+        "file saya terkunci dan diminta tebusan"
+      ],
+      "langkah": [
+        "Putuskan perangkat dari jaringan (cabut kabel LAN atau lepas dari Wi-Fi) agar ancaman tidak menyebar.",
+        "Simpan pekerjaan, lalu jalankan pemindaian penuh dengan antivirus yang sudah diperbarui, misalnya Microsoft Defender Antivirus (offline scan) lewat Windows Security > Virus & threat protection > Scan options. Jika malware memblokir pemindaian, jalankan pemindaian dari media boot (Live USB).",
+        "Hapus program dan entri autostart yang mencurigakan, hapus ekstensi browser yang tidak dikenal, lalu ganti password penting dari perangkat yang bersih.",
+        "Jika file terenkripsi dan diminta tebusan, isolasi perangkat, laporkan ke tim keamanan, lalu pulihkan dari backup terakhir (bangun ulang sistem jika kerusakan berat) atau coba alat dekripsi yang tersedia."
+      ],
+      "eskalasi": "Dokumentasikan kejadiannya dan laporkan ke tim keamanan TI jika perangkat dipakai untuk pekerjaan atau terhubung ke jaringan kantor/kampus.",
+      "sumber": [
+        "Microsoft Support. Remove malware from your Windows PC. https://support.microsoft.com/article/360379ec-153b-4ab4-93ff-85be97789dbb",
+        "Dinas Komunikasi dan Informatika Kota Batam. Pedoman Penanganan Insiden Malicious Software (Malware). https://csirt.batam.go.id/web/wp-content/uploads/2023/09/PANDUAN-PENANGANAN-INSIDEN-MALWARE.pdf",
+        "Dinas Komunikasi dan Informatika Kota Batam. Panduan Penanganan Insiden Ransomware. https://csirt.batam.go.id/web/wp-content/uploads/2024/01/PANDUAN-PENANGANAN-INSIDEN-RANSOMWARE.pdf",
+        "Direktorat Jenderal Kekayaan Negara, Kemenkeu. Penanganan perangkat yang terkena ransomware (13 Okt 2021). https://halodjkn.kemenkeu.go.id/id/kb/articles/pdf/penanganan-perangkat-yang-terkena-ransomware",
+        "(ganti password dan penghapusan ekstensi browser bersifat umum)"
+      ]
+    },
+    {
+      "id": "sapaan",
+      "kelompok": "meta",
+      "patterns": [
+        "halo",
+        "hai",
+        "selamat pagi",
+        "selamat siang",
+        "permisi",
+        "hi admin",
+        "halo min mau tanya",
+        "pagi kak"
+      ],
+      "tests": [
+        "selamat sore",
+        "hallo"
+      ],
+      "validasi": [
+        "hai, apa kabar",
+        "selamat malam"
+      ],
+      "langkah": [],
+      "respons": "Halo! Saya asisten helpdesk TI dasar. Ceritakan masalah Anda, misalnya Wi-Fi, laptop, printer, akun, atau virus.",
+      "sumber": []
+    },
+    {
+      "id": "terima_kasih",
+      "kelompok": "meta",
+      "patterns": [
+        "terima kasih",
+        "makasih ya",
+        "thanks",
+        "oke sudah beres terima kasih",
+        "sudah teratasi makasih",
+        "mantap terima kasih bantuannya",
+        "thank you",
+        "siap makasih banyak"
+      ],
+      "tests": [
+        "makasih banyak ya",
+        "terima kasih atas bantuannya"
+      ],
+      "validasi": [
+        "thanks ya, sangat membantu",
+        "oke makasih infonya"
+      ],
+      "langkah": [],
+      "respons": "Sama-sama! Jika ada masalah lain, silakan tanyakan lagi.",
+      "sumber": []
+    }
+  ],
+  "fallback": "Maaf, saya belum memahami masalah itu. Coba jelaskan dengan kata lain, misalnya perangkat yang bermasalah dan gejalanya (contoh: 'printer tidak mau mencetak').",
+  "klarifikasi": "Pertanyaan Anda bisa mengarah ke beberapa masalah. Maksud Anda: {opsi}?",
+  "uji_khusus": {
+    "ambigu": [
+      "lemot",
+      "tidak bisa dibuka",
+      "komputer bermasalah",
+      "internet bermasalah",
+      "password salah"
+    ],
+    "di_luar_topik": [
+      "bagaimana cuaca besok",
+      "resep nasi goreng enak",
+      "siapa presiden pertama indonesia",
+      "harga saham hari ini",
+      "rekomendasi film terbaru"
+    ]
+  },
+  "validasi_luar_topik": [
+    "jadwal kereta ke bandung",
+    "cara membuat kue bolu",
+    "berapa kurs dolar sekarang",
+    "siapa yang menang pertandingan bola semalam",
+    "rekomendasi tempat wisata di bali",
+    "arti kata filosofi",
+    "tolong terjemahkan kalimat ini ke bahasa inggris",
+    "bagaimana cara berolahraga yang benar",
+    "harga tiket pesawat ke surabaya",
+    "ceritakan lelucon lucu"
+  ]
+}

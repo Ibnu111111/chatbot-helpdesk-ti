@@ -1,0 +1,3 @@
+# Tambahan untuk metode embedding (opsional). Pasang setelah requirements.txt.
+-r requirements.txt
+sentence-transformers>=3.0
